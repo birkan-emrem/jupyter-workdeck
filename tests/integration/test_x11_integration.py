@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shlex
 import subprocess
 import sys
 import time
@@ -112,13 +113,22 @@ def test_xvfb_openbox_x11vnc_two_window_lifecycle(tmp_path: Path) -> None:
         processes.append(xvfb)
         assert _wait_for(lambda: Path(f"/tmp/.X11-unix/X{display_number}").exists())
 
+        # Openbox publishes its EWMH identity before it finishes startup.
+        # Wait for its startup hook before the fixture sends its first MapRequest.
+        wm_ready = tmp_path / "openbox-ready"
         openbox = subprocess.Popen(
-            [tools["openbox"], "--sm-disable", "--config-file", str(config)],
+            [
+                tools["openbox"], "--sm-disable", "--config-file", str(config),
+                "--startup", shlex.join(["touch", str(wm_ready)]),
+            ],
             env=env,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
         processes.append(openbox)
+        _wait_for(lambda: wm_ready.exists() or openbox.poll() is not None)
+        assert openbox.poll() is None, f"Openbox exited during startup with status {openbox.returncode}"
+        assert wm_ready.exists(), "Openbox did not complete its startup hook"
         wm = wait_for_window_manager(display, env=env, xprop=tools["xprop"], wmctrl=tools["wmctrl"], timeout=6)
         assert wm["ewmh_verified"] is True
 

@@ -46,7 +46,11 @@ def scenario(url, token, root, home, html, browser_path):
             expect(a.locator("dialog[open]")).to_have_count(0)
 
         try:
-            v.locator('[data-tool="apps"]').click()
+            # The toolbar is clickable before workspace_load enables tool changes.
+            expect(v.locator('iframe[title="Files"]')).to_be_visible()
+            apps = v.locator('[data-tool="apps"]')
+            apps.click()
+            expect(apps).to_have_attribute("aria-pressed", "true")
             status = a.locator("#pda-running-status")
             expect(status).to_be_visible()
             page.set_viewport_size({"width": 640, "height": 850})
