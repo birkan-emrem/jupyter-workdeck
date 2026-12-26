@@ -6,6 +6,7 @@ import sys
 import time
 from contextlib import suppress
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 import pytest
 
@@ -44,6 +45,50 @@ def _wait_for(predicate, timeout: float = 8.0):
     return None
 
 
+def _wait_for_fixture_windows(display, env, ready, app, openbox, xvfb):
+    expected = {"VMD Main", "VMD OpenGL Display", "Choose a molecule"}
+    last_titles: set[str] = set()
+
+    def check_processes():
+        for name, process in (("Xvfb", xvfb), ("Openbox", openbox), ("fixture", app)):
+            if process.poll() is not None:
+                pytest.fail(f"{name} exited with status {process.returncode} during window setup")
+
+    def fixture_ready():
+        check_processes()
+        return ready.exists()
+
+    def snapshot():
+        nonlocal last_titles
+        check_processes()
+        # Count and return the same snapshot, even during reparenting.
+        windows = visible_windows(display, env=env)
+        last_titles = {str(item.get("title", "")) for item in windows}
+        return windows if expected <= last_titles else None
+
+    if not _wait_for(fixture_ready):
+        pytest.fail(f"The X11 fixture did not finish mapping its windows on {display}")
+    windows = _wait_for(snapshot)
+    if windows is None:
+        pytest.fail(
+            f"X11 window discovery timed out on {display}. "
+            f"missing={sorted(expected - last_titles)}, visible={sorted(last_titles)}"
+        )
+    return windows
+
+
+def test_window_poll_returns_the_snapshot_with_all_three_titles(tmp_path):
+    ready = tmp_path / "ready"
+    ready.touch()
+    process = Mock()
+    process.poll.return_value = None
+    complete = [{"title": name} for name in ("VMD Main", "VMD OpenGL Display", "Choose a molecule")]
+    unrelated = [*complete[:2], {"title": "helper"}]
+    with patch(f"{__name__}.visible_windows", side_effect=[unrelated, complete]) as scan:
+        assert _wait_for_fixture_windows(":191", {}, ready, process, process, process) is complete
+        assert scan.call_count == 2
+
+
 @pytest.mark.skipif(sys.platform != "linux", reason="native X11 integration is Linux-only")
 def test_xvfb_openbox_x11vnc_two_window_lifecycle(tmp_path: Path) -> None:
     tools = _tools()
@@ -80,9 +125,7 @@ def test_xvfb_openbox_x11vnc_two_window_lifecycle(tmp_path: Path) -> None:
         ready = tmp_path / "ready"
         app = subprocess.Popen([sys.executable, str(Path(__file__).with_name("x11_two_window_app.py")), str(ready)], env=env)
         processes.append(app)
-        assert _wait_for(ready.exists)
-        windows = _wait_for(lambda: visible_windows(display, env=env) if len(visible_windows(display, env=env)) >= 3 else None)
-        assert windows
+        windows = _wait_for_fixture_windows(display, env, ready, app, openbox, xvfb)
         target = next(item for item in windows if item["title"] == "VMD Main")
         group = apps_runtime._application_windows_for_target(windows, target, process_ids=(app.pid,))
         roles = {item["title"]: item["role"] for item in group}
