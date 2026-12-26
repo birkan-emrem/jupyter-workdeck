@@ -14,17 +14,34 @@ The same two lines of Python work on your Linux machine or a remote server throu
 
 ## Install on Linux
 
-Use a fresh Python environment on the machine that runs Jupyter. The following commands start JupyterLab from a checkout of this repository, in the directory containing `pyproject.toml`. Python 3.12 is a good starting point.
+### Already using JupyterLab?
+
+With Git installed, run these commands in the Python environment that runs your local JupyterLab server. This installs the latest code from `main`.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install "jupyterlab>=4.7.0,<5" "jupyter_server>=2.21.3,<3" .
+python -m pip install git+https://github.com/birkan-emrem/jupyter-workdeck.git
 python -m jupyter_workdeck config enable
 python -m jupyter lab
 ```
 
-Open a Python notebook in that environment and run this cell.
+Use the newly started server. Restarting a notebook kernel alone won’t load the extension. For **Open OnDemand**, follow the [site installation guide](docs/OOD.md) instead.
+
+### Starting fresh with Conda?
+
+```bash
+conda create -n workdeck python=3.12 pip git -y
+conda activate workdeck
+python -m pip install "jupyterlab>=4.7.0,<5" "jupyter_server>=2.21.3,<3" \
+    git+https://github.com/birkan-emrem/jupyter-workdeck.git
+python -m jupyter_workdeck config enable
+python -m jupyter lab
+```
+
+For other setups, see [Python venv](docs/INSTALLATION.md#python-venv), [source and examples](docs/INSTALLATION.md#source-and-examples), [optional features](docs/INSTALLATION.md#optional-features) or [installing a release wheel](docs/INSTALLATION.md#release-wheel) such as `jupyter_workdeck-1.0.0-py3-none-any.whl`.
+
+### Open Workdeck
+
+Create a Python notebook in the same environment and run this cell.
 
 ```python
 from jupyter_workdeck import workspace
@@ -32,13 +49,9 @@ from jupyter_workdeck import workspace
 workspace()
 ```
 
-**Installing from a release?** Download `jupyter_workdeck-1.0.0-py3-none-any.whl` and replace the final `.` in the install command with the path to the wheel. The frontend is included. See [installation and optional readers](docs/INSTALLATION.md).
-
-**Using Open OnDemand?** Start with the [site installation guide](docs/OOD.md). Enable the extension in the Jupyter **server** environment and use the same Workdeck version in the kernel. Start a fresh Jupyter session after installation. You can leave an existing session running if your site permits another one.
-
 ## Try it with the examples
 
-Open [workdeck_demo.ipynb](examples/workdeck_demo.ipynb) in JupyterLab and run its workspace cell. The example files are in the same folder.
+If you installed with pip directly from GitHub, run `git clone https://github.com/birkan-emrem/jupyter-workdeck.git` in a JupyterLab terminal to get the examples. Open [workdeck_demo.ipynb](examples/workdeck_demo.ipynb) in the repository’s `examples` folder and run its workspace cell. The example files are in the same folder.
 
 1. Open [quarterly.csv](examples/quarterly.csv) and choose **Plot → Line**. Set X to `quarter`, Y to `visits` and the second series to `registrations` to recreate the chart above.
 2. Open [survey.csv](examples/survey.csv) and choose **Missing**. The South region has no satisfaction score for 2024. Switch to **Raw** to check the original row.

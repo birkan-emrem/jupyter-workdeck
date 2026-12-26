@@ -1,6 +1,6 @@
 # Installation
 
-Workdeck runs in two processes. The kernel displays the workspace. Jupyter Server handles files, terminals and other host tools. The simplest setup uses the same Python environment for both. If you use separate environments, install the same Workdeck wheel in both and enable the extension in the server environment. Both processes need access to the project and Workdeck state directory.
+Workdeck runs in two processes. The kernel displays the workspace. Jupyter Server handles files, terminals and other host tools. The simplest setup uses the same Python environment for both. If you use separate environments, install the same Workdeck build in both and enable the extension in the server environment. Both processes need access to the project and Workdeck state directory.
 
 ## Linux hosts
 
@@ -8,22 +8,69 @@ Use Linux with JupyterLab 4 and Jupyter Server 2. The release test matrix covers
 
 ## Local JupyterLab
 
-From the directory containing the wheel, create a Python 3.10+ environment. The example uses a Linux shell.
+Choose one installation method below. If you already have JupyterLab, activate its environment and go straight to [Install from GitHub](#install-from-github). To start fresh, choose either venv or Conda.
+
+### Python venv
+
+Run these commands in your project directory. Install Git first if you plan to use the GitHub commands.
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "jupyterlab>=4.7.0,<5" "jupyter_server>=2.21.3,<3" ./jupyter_workdeck-1.0.0-py3-none-any.whl
+python -m pip install "jupyterlab>=4.7.0,<5" "jupyter_server>=2.21.3,<3"
+```
+
+### Conda
+
+```bash
+conda create -n workdeck python=3.12 pip git -y
+conda activate workdeck
+python -m pip install "jupyterlab>=4.7.0,<5" "jupyter_server>=2.21.3,<3"
+```
+
+### Install from GitHub
+
+With Git available, pip can install the latest code from `main` directly. For a repeatable installation, append `@` and a full commit ID to the URL. To include extra readers, use the [optional features](#optional-features) command instead.
+
+```bash
+python -m pip install git+https://github.com/birkan-emrem/jupyter-workdeck.git
+```
+
+Then [enable Workdeck and start JupyterLab](#enable-workdeck-and-start-jupyterlab).
+
+### Source and examples
+
+Choose this method to keep the example notebooks, datasets and source code on your machine.
+
+```bash
+git clone https://github.com/birkan-emrem/jupyter-workdeck.git
+cd jupyter-workdeck
+python -m pip install .
+```
+
+If you downloaded the source ZIP, extract it, open the folder containing `pyproject.toml` and run only `python -m pip install .`. The frontend is included. Node.js is needed only for frontend development.
+
+Continue with [the startup commands](#enable-workdeck-and-start-jupyterlab) from the repository directory to see the `examples` folder in JupyterLab.
+
+### Release wheel
+
+If you have the wheel, run this command from the folder containing it. This method works without Git.
+
+```bash
+python -m pip install ./jupyter_workdeck-1.0.0-py3-none-any.whl
+```
+
+### Enable Workdeck and start JupyterLab
+
+After installing Workdeck, run these commands in the same environment from the directory you want to open.
+
+```bash
 python -m jupyter_workdeck config enable
 python -m jupyter server extension list
 python -m jupyter lab
 ```
 
 Check that `jupyter_workdeck.server` is enabled and validates successfully. Open a notebook with the environment’s Python kernel and follow the [quickstart](QUICKSTART.md). If an existing server was already running, start a fresh server to pick up the extension.
-
-## From the source archive
-
-Extract the ZIP and open the directory containing `pyproject.toml`. Use `python -m pip install .` in an environment with JupyterLab, then enable and check the extension as above. The frontend is included. Node.js is needed only for frontend development.
 
 ## Optional features
 
@@ -40,7 +87,15 @@ Choose the extras you need. The base install has no spreadsheet, trajectory or n
 | `volumes` | NumPy and scikit-image for sections and surfaces |
 | `resources` | psutil for additional process metrics |
 
-For example, to work with spreadsheets, records and Parquet tables, install in the server environment.
+To install all optional readers, Git inspection and resource metrics directly from GitHub, run this in the server environment.
+
+```bash
+python -m pip install "jupyter-workdeck[office,structured,data,git,science,trajectories,volumes,resources] @ git+https://github.com/birkan-emrem/jupyter-workdeck.git"
+```
+
+Keep only the names you need inside the brackets. For a local checkout, the equivalent command for spreadsheets, structured records and Parquet tables is `python -m pip install ".[office,structured,data]"`. After installation, [enable Workdeck and start JupyterLab](#enable-workdeck-and-start-jupyterlab).
+
+With a wheel, install the same three extras as follows.
 
 ```bash
 python -m pip install "./jupyter_workdeck-1.0.0-py3-none-any.whl[office,structured,data]"

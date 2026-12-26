@@ -16,11 +16,26 @@ python -c "from importlib.metadata import version; print(version('jupyter_server
 
 The local release baseline used Jupyter Server 2.21.3 and JupyterLab 4.7.0. Older versions can pass functional tests while carrying security advisories. Ask the site to confirm backported fixes or provide a maintained environment. Avoid installing a second copy of the site server in your user directory.
 
-For an installation that allows user packages, upload the wheel to your home directory and run the following in the server environment.
+## Install in the server environment
+
+If your site allows user packages and extensions, choose one of the following methods. Run the commands in the Jupyter server environment.
+
+**From GitHub** — If Git is installed and the host can reach GitHub, install the latest code from `main`.
+
+```bash
+python -m pip install --user git+https://github.com/birkan-emrem/jupyter-workdeck.git
+```
+
+**From a wheel** — If the host cannot reach GitHub, upload the wheel to your home directory. Dependencies must already be installed or available from a package source the host can reach.
 
 ```bash
 cd ~
 python -m pip install --user ./jupyter_workdeck-1.0.0-py3-none-any.whl
+```
+
+After either installation, enable and check the extension for your account.
+
+```bash
 python -m jupyter_workdeck config enable --user
 python -m jupyter server extension list
 python -m jupyter_workdeck config diagnose --check-imports
