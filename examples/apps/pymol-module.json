@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "apps": [
+    {
+      "id": "pymol-cluster",
+      "title": "PyMOL (cluster module)",
+      "description": "PyMOL loaded through the cluster environment-module system.",
+      "category": "Molecular Visualization",
+      "launcher": {
+        "type": "module",
+        "modules": [
+          "pymol/3.0"
+        ],
+        "command": "pymol",
+        "arguments": []
+      },
+      "icon": "Py",
+      "presentation": {
+        "window_policy": "preserve-and-center",
+        "desktop_background": "auto",
+        "startup_grace_seconds": 4,
+        "framebuffer_width": 1280,
+        "framebuffer_height": 800,
+        "window_margin": 32,
+        "graphics_profile": "auto",
+        "viewer_default": "fit"
+      },
+      "window_matching": {
+        "classes": [
+          "PyMOL",
+          "pymol"
+        ],
+        "title_patterns": [
+          "PyMOL"
+        ]
+      }
+    }
+  ]
+}

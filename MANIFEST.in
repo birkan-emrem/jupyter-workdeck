@@ -1,0 +1,18 @@
+include .gitignore
+include .gitattributes
+include LICENSE
+include README.md
+include RELEASE.md
+include CONTRIBUTING.md
+include package.json
+include package-lock.json
+include eslint.config.js
+recursive-include docs *.md
+include docs/media/workspace.png docs/media/tour.gif
+include docs/media/compare.png docs/media/map.png docs/media/notebook.png docs/media/structure.png docs/media/survey.png
+recursive-include examples *.ipynb *.json *.xyz *.vasp *.out *.sbatch *.md *.geojson *.csv
+recursive-include frontend_tests *.js
+recursive-include scripts *.py *.sh
+recursive-include tests *.py
+recursive-include .github *.yml *.md
+global-exclude __pycache__ *.py[cod] .DS_Store .coverage .coverage.*

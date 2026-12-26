@@ -1,0 +1,9 @@
+module.exports=[
+  {files:['src/jupyter_workdeck/frontend/terminal.js'],languageOptions:{globals:{Terminal:'readonly',getComputedStyle:'readonly',FitAddon:'readonly',WebSocket:'readonly'}}},
+  {ignores:['src/jupyter_workdeck/frontend/xterm*.js']},
+  {
+    files:['src/jupyter_workdeck/frontend/*.js'],
+    languageOptions:{ecmaVersion:2022,sourceType:'script',globals:{window:'readonly',document:'readonly',globalThis:'readonly',fetch:'readonly',confirm:'readonly',prompt:'readonly',setTimeout:'readonly',clearTimeout:'readonly',setInterval:'readonly',clearInterval:'readonly',cancelAnimationFrame:'readonly',requestAnimationFrame:'readonly',URLSearchParams:'readonly',TextEncoder:'readonly',HTMLCanvasElement:'readonly',AbortController:'readonly',Intl:'readonly',DOMParser:'readonly',performance:'readonly',FormData:'readonly',CSS:'readonly',ResizeObserver:'readonly',MutationObserver:'readonly',BroadcastChannel:'readonly',CustomEvent:'readonly',InputEvent:'readonly',Event:'readonly',URL:'readonly',Blob:'readonly',navigator:'readonly',localStorage:'readonly',location:'readonly',parent:'readonly',console:'readonly',require:'readonly',module:'readonly',btoa:'readonly'}},
+    rules:{'no-undef':'error','no-unreachable':'error','no-fallthrough':'error','no-constant-condition':'error','eqeqeq':['error','always',{'null':'ignore'}]}
+  }
+];

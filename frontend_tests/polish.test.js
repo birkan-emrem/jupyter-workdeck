@@ -1,0 +1,11 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.resolve(__dirname, '..');
+const apps = fs.readFileSync(path.join(root, 'src/jupyter_workdeck/frontend/apps.js'), 'utf8');
+const desktop = fs.readFileSync(path.join(root, 'src/jupyter_workdeck/frontend/desktop.js'), 'utf8');
+assert(apps.includes('state.query = event.target.value; updateSearchResults()'));
+assert(apps.includes('function updateSearchResults'));
+assert(desktop.includes('wd014NormalizePreviewPanes'));
+assert(desktop.includes("querySelectorAll(':scope > .tabbody')"));
+console.log('Interface checks passed');

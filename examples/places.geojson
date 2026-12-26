@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","properties":{"site":"Park","visits":62},"geometry":{"type":"Polygon","coordinates":[[[10.01,48.02],[10.025,48.02],[10.03,48.03],[10.015,48.033],[10.01,48.02]]]}},
+    {"type":"Feature","properties":{"site":"Trail","visits":41},"geometry":{"type":"LineString","coordinates":[[10,48.01],[10.013,48.017],[10.02,48.025],[10.04,48.02]]}},
+    {"type":"Feature","properties":{"site":"Library","visits":132},"geometry":{"type":"Point","coordinates":[10.04,48.02]}},
+    {"type":"Feature","properties":{"site":"School","visits":105},"geometry":{"type":"Point","coordinates":[10,48.01]}}
+  ]
+}

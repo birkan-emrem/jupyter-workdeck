@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jupyter-workdeck"
+dynamic = ["version"]
+description = "A computational workspace with files, terminals, previews, applications and optional Slurm tools inside Jupyter."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name="Jupyter Workdeck"}]
+license = "MIT"
+keywords = ["jupyter", "jupyterlab", "open-ondemand", "desktop", "terminal", "browser", "gui-apps", "novnc", "data-science"]
+classifiers = [
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Utilities",
+]
+dependencies = ["ipython>=8", "jupyter_server>=2", "python-xlib>=0.33; platform_system == 'Linux'"]
+
+[project.optional-dependencies]
+science = ["ase>=3.23", "numpy>=1.24", "h5py>=3.9", "netCDF4>=1.6"]
+trajectories = ["mdtraj>=1.10", "numpy>=1.25"]
+volumes = ["numpy>=1.24", "scikit-image>=0.22"]
+data = ["numpy>=1.24", "pyarrow>=14", "h5py>=3.9", "netCDF4>=1.6"]
+office = ["openpyxl>=3.1", "xlrd>=2.0", "defusedxml>=0.7"]
+git = ["dulwich>=0.22"]
+structured = ["PyYAML>=6", "defusedxml>=0.7"]
+dev = ["pytest>=7", "build>=1", "twine>=5", "ruff>=0.6", "bandit>=1.7", "pip-audit>=2.7", "pyright>=1.1.390"]
+resources = ["psutil>=5.9"]
+
+[project.scripts]
+jupyter-workdeck = "jupyter_workdeck.__main__:main"
+jupyter-workdeck-config = "jupyter_workdeck.config_cli:main"
+jupyter-workdeck-diagnose = "jupyter_workdeck.config_cli:diagnose_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["jupyter_workdeck*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "jupyter_workdeck.constants.VERSION"}
+
+[tool.setuptools.package-data]
+jupyter_workdeck = ["frontend/*.css", "frontend/*.js", "frontend/*.json", "frontend/*.txt", "browser_client.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["dist", "build", ".venv", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.bandit]
+exclude_dirs = ["tests", "build", "dist", ".venv"]
+skips = ["B101"]
+
+[tool.pyright]
+pythonVersion = "3.10"
+include = ["src/jupyter_workdeck"]
+exclude = ["build", "dist", ".venv"]
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false

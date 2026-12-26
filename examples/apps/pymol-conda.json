@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "apps": [
+    {
+      "id": "pymol-demo-tools",
+      "title": "PyMOL",
+      "description": "Molecular visualization from the demo-tools Conda environment.",
+      "category": "Molecular Visualization",
+      "launcher": {
+        "type": "conda",
+        "environment": "demo-tools",
+        "command": "pymol",
+        "arguments": []
+      },
+      "icon": "Py",
+      "presentation": {
+        "window_policy": "preserve-and-center",
+        "desktop_background": "auto",
+        "startup_grace_seconds": 4,
+        "framebuffer_width": 1280,
+        "framebuffer_height": 800,
+        "window_margin": 32,
+        "graphics_profile": "auto",
+        "viewer_default": "fit"
+      },
+      "window_matching": {
+        "classes": [
+          "PyMOL",
+          "pymol"
+        ],
+        "title_patterns": [
+          "PyMOL"
+        ]
+      }
+    }
+  ]
+}

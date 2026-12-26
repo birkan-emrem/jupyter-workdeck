@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "default_style": "horizon",
+  "default_appearance": "system",
+  "default_density": "comfortable",
+  "styles": [
+    {"id": "horizon", "label": "Horizon"},
+    {"id": "platinum", "label": "Platinum"},
+    {"id": "relay", "label": "Relay"},
+    {"id": "blockline", "label": "Blockline"},
+    {"id": "canvas", "label": "Canvas"},
+    {"id": "phosphor", "label": "Phosphor"}
+  ],
+  "appearances": [
+    {"id": "system", "label": "System"},
+    {"id": "light", "label": "Light"},
+    {"id": "dark", "label": "Dark"}
+  ],
+  "densities": [
+    {"id": "compact", "label": "Compact"},
+    {"id": "comfortable", "label": "Comfortable"}
+  ],
+  "preference_keys": {
+    "style": "jupyter-workdeck-ui-style",
+    "appearance": "jupyter-workdeck-ui-appearance",
+    "density": "jupyter-workdeck-ui-density",
+    "motion": "jupyter-workdeck-ui-motion"
+  },
+  "channel": "jupyter-workdeck-ui-preferences"
+}

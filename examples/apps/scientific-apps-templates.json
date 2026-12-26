@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "apps": [
+    {
+      "id": "vmd-demo-tools",
+      "title": "VMD",
+      "category": "Molecular Visualization",
+      "launcher": {"type": "conda", "environment": "demo-tools", "command": "vmd", "arguments": []},
+      "presentation": {"window_policy": "preserve-and-center", "framebuffer_width": 1440, "framebuffer_height": 900, "window_margin": 32, "graphics_profile": "auto", "viewer_default": "fit"}
+    },
+    {
+      "id": "ovito-demo-tools",
+      "title": "OVITO",
+      "category": "Materials Visualization",
+      "launcher": {"type": "conda", "environment": "demo-tools", "command": "ovito", "arguments": []},
+      "presentation": {"window_policy": "preserve-and-center", "framebuffer_width": 1440, "framebuffer_height": 900, "window_margin": 32, "graphics_profile": "auto", "viewer_default": "fit"}
+    },
+    {
+      "id": "vesta-module",
+      "title": "VESTA",
+      "category": "Crystal Structure Visualization",
+      "launcher": {"type": "module", "modules": ["vesta"], "command": "VESTA", "arguments": []},
+      "presentation": {"window_policy": "preserve-and-center", "framebuffer_width": 1440, "framebuffer_height": 900, "window_margin": 32, "graphics_profile": "auto", "viewer_default": "fit"}
+    },
+    {
+      "id": "xmgrace-module",
+      "title": "XMGrace",
+      "category": "Plotting",
+      "launcher": {"type": "module", "modules": ["grace"], "command": "xmgrace", "arguments": []},
+      "presentation": {"window_policy": "preserve-and-center", "framebuffer_width": 1280, "framebuffer_height": 800, "window_margin": 24, "graphics_profile": "auto", "viewer_default": "fit"}
+    }
+  ]
+}

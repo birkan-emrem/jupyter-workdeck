@@ -1,0 +1,216 @@
+.tabpane .wx-host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--pane);
+  color: var(--text);
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+}
+.tabpane .wx-row,
+.tabpane .wx-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 8px;
+  overflow-x: auto;
+  background: var(--panel2);
+  border-bottom: 1px solid var(--line2);
+  font:
+    12px/1.4 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.tabpane .wx-row > * {
+  flex: 0 0 auto;
+}
+.tabpane .wx-row select,
+.tabpane .wx-row input,
+.tabpane .wx-row .btn,
+.tabpane .wx-foot .btn {
+  font: inherit;
+  padding: 4px 7px;
+  min-width: 0;
+  max-width: 175px;
+  border-radius: 5px;
+  border: 1px solid var(--line2);
+  color: var(--text);
+  background: var(--pane);
+}
+.tabpane .wx-row input {
+  width: 125px;
+}
+.tabpane .wx-row .btn[aria-pressed='true'],
+.tabpane .wx-foot .btn[aria-pressed='true'] {
+  background: #2469a8 !important;
+  color: white !important;
+}
+.tabpane .wx-row .btn:disabled {
+  opacity: 0.45;
+}
+.tabpane .wx-muted,
+.tabpane .wx-foot {
+  color: var(--muted);
+}
+.tabpane .wx-error:not(:empty) {
+  padding: 6px 10px;
+  background: #fff2d6;
+  color: #633f12;
+  font-size: 12px;
+  max-height: 70px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.tabpane .wx-scroll {
+  flex: 1 1 0;
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.tabpane .wx-table {
+  width: 100%;
+  border-spacing: 0;
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tabpane .wx-table :is(td, th) {
+  padding: 5px 10px;
+  max-width: 330px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  border-right: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+}
+.tabpane .wx-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel2);
+  z-index: 1;
+}
+.tabpane .wx-table th .btn {
+  background: transparent !important;
+  color: var(--text);
+  font-weight: 600;
+  border: 0;
+  text-align: left;
+}
+.tabpane .wx-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.tabpane .wx-table tbody tr:hover {
+  background: #5ba7ec25;
+}
+.tabpane .wx-table .wx-missing {
+  background: #d09b2920;
+}
+.tabpane .wx-raw,
+.tabpane .wx-diff td,
+.tabpane .wx-tree {
+  white-space: pre;
+  font:
+    12.5px/1.65 ui-monospace,
+    monospace;
+  tab-size: 4;
+}
+.tabpane .wx-line {
+  display: flex;
+  min-width: max-content;
+}
+.tabpane .wx-number {
+  color: var(--muted);
+  background: var(--panel2);
+  text-align: right;
+  padding-right: 10px;
+  margin-right: 10px;
+  min-width: 6em;
+  user-select: none;
+  position: sticky;
+  left: 0;
+}
+.tabpane .wx-wrap .wx-line {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tabpane .wx-current {
+  background: #fa8b4b;
+}
+.tabpane .wx-key {
+  color: #6589de;
+}
+.tabpane .wx-comment {
+  color: #8f8799;
+}
+.tabpane .wx-string {
+  color: #2f9977;
+}
+.tabpane .wx-tree {
+  padding: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tabpane .wx-tree details > *:not(summary) {
+  margin-left: 18px;
+  border-left: 1px solid var(--line2);
+  padding-left: 6px;
+}
+.tabpane .wx-tree summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 2;
+}
+.tabpane .wx-document {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px auto;
+  max-width: 72ch;
+  padding: 12px;
+  font:
+    16px/1.65 Georgia,
+    serif;
+}
+.tabpane .wx-plot,
+.tabpane .wx-space {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+  touch-action: none;
+}
+.tabpane .wx-space {
+  flex: 1;
+  background: #132237;
+  cursor: grab;
+}
+.tabpane .wx-host :is(video, audio) {
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+.tabpane .wx-diff td {
+  max-width: none;
+}
+.tabpane .wx-diff [data-change='replace'] td,
+.tabpane .wx-diff [data-change='delete'] td {
+  background: #cb575424;
+}
+.tabpane .wx-diff [data-change='insert'] td,
+.tabpane .wx-diff [data-change='replace'] td:nth-child(n + 3) {
+  background: #2baf712a;
+}
+.tabpane .wx-only [data-change='equal'] {
+  display: none;
+}

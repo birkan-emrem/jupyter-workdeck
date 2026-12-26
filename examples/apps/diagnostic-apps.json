@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "apps": [
+    {
+      "id": "xterm-diagnostic",
+      "title": "XTerm Diagnostic",
+      "description": "Optional X11 terminal for testing the Workdeck GUI runtime.",
+      "category": "Diagnostics",
+      "source": "system",
+      "command": ["xterm"],
+      "icon": ">_",
+      "window_class": "XTerm",
+      "metadata": {"window_policy": "fit-or-center", "desktop_background": "auto"}
+    },
+    {
+      "id": "xclock-diagnostic",
+      "title": "XClock Diagnostic",
+      "description": "Optional small X11 application for testing display and centering behavior.",
+      "category": "Diagnostics",
+      "source": "system",
+      "command": ["xclock"],
+      "icon": "C",
+      "window_class": "XClock",
+      "metadata": {"window_policy": "center", "desktop_background": "auto"}
+    }
+  ]
+}
